@@ -5,7 +5,7 @@ set -eu
 deploy_webhook () {
     gcloud --project=${1} functions deploy gc-webhook \
         --gen2 \
-        --runtime=go123 \
+        --runtime=go125 \
         --region=asia-northeast1 \
         --source=./webhook \
         --entry-point=GetGroupID \
@@ -18,7 +18,7 @@ deploy_webhook () {
 deploy_notifier () {
     gcloud --project=${1} functions deploy gc-notifier \
         --gen2 \
-        --runtime=go123 \
+        --runtime=go125 \
         --region=asia-northeast1 \
         --source=./notifier \
         --entry-point=PostNotification \
