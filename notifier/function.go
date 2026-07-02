@@ -23,10 +23,10 @@ type parameters struct {
 var jst = time.FixedZone("Asia/Tokyo", 9*60*60)
 
 func init() {
-	functions.HTTP("PostNotification", postNotification)
+	functions.HTTP("PostNotification", handler)
 }
 
-func postNotification(w http.ResponseWriter, r *http.Request) {
+func handler(w http.ResponseWriter, r *http.Request) {
 	defer func() {
 		_ = r.Body.Close()
 	}()

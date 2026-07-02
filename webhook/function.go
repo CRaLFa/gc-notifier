@@ -10,10 +10,10 @@ import (
 )
 
 func init() {
-	functions.HTTP("GetGroupID", getGroupID)
+	functions.HTTP("GetGroupID", handler)
 }
 
-func getGroupID(w http.ResponseWriter, r *http.Request) {
+func handler(w http.ResponseWriter, r *http.Request) {
 	cb, err := webhook.ParseRequest(os.Getenv("LINE_CHANNEL_SECRET"), r)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to parse Webhook request: %v\n", err)
